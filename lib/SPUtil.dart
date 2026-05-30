@@ -15,9 +15,7 @@ class SPUtil {
 
   /// 初始化 SharedPreferences（必须在使用前调用，建议在 app 启动时初始化）
   static Future<void> init() async {
-    if (_prefs == null) {
-      _prefs = await SharedPreferences.getInstance();
-    }
+    _prefs ??= await SharedPreferences.getInstance();
   }
 
   /// 确保初始化完成（如果在不确定是否初始化的场景下使用，可先调用此方法）
